@@ -14,6 +14,10 @@ A full-stack, responsive real-time messaging application built with the **MERN**
   - Secure JWT authentication stored in HTTP-only cookies.
   - Password hashing with `bcryptjs`.
   - Route protection on both backend and frontend.
+- **Contact List (Privacy)**: Users only see people they've explicitly added — not all registered users.
+- **Search by Email**: Find any user by email address directly from the sidebar with a case-insensitive search.
+- **Message Requests**: When a user sends a message to someone who hasn't added them, the recipient sees a **Requests** tab with Accept / Decline options — similar to Instagram/Facebook DM requests.
+- **Real-Time Request Notifications**: Recipients get an instant in-app toast notification and a badge counter when a new message request arrives via Socket.io.
 - **32 Dynamic UI Themes**: Customizable appearance powered by DaisyUI themes with live preview and persistent local storage.
 - **Responsive Design**: Mobile-friendly and desktop-optimized layout styled with Tailwind CSS.
 - **Production Ready**: Express serves Vite production builds seamlessly with single-command deployment.
