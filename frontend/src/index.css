@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Mobile polish ── */
+@layer base {
+  html {
+    /* no grey flash on tap, and no text-size jump on orientation change */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 1023px) {
+    body {
+      /* stop the "pull to refresh / rubber-band" scroll chaining behind the app */
+      overscroll-behavior-y: none;
+    }
+  }
+}

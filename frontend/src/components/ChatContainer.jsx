@@ -29,7 +29,7 @@ const ChatContainer = () => {
 
   if(isMessagesLoading) {
     return (
-    <div className="flex-1 flex flex-col overflow-auto">
+    <div className="flex-1 flex flex-col overflow-auto min-w-0">
       <ChatHeader/>
       <MessageSkeleton/>
       <MessageInput/>
@@ -38,10 +38,10 @@ const ChatContainer = () => {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-auto">
+    <div className="flex-1 flex flex-col overflow-auto min-w-0">
       <ChatHeader />
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 max-lg:px-3 max-lg:overscroll-contain">
         {messages.map((message) => (
           <div
             key={message._id}
@@ -49,7 +49,7 @@ const ChatContainer = () => {
             ref={messageEndRef}
           >
             <div className=" chat-image avatar">
-              <div className="size-10 rounded-full border">
+              <div className="size-10 max-lg:size-8 rounded-full border">
                 <img
                   src={
                     message.senderId === authUser._id
@@ -70,10 +70,10 @@ const ChatContainer = () => {
                 <img
                   src={message.image}
                   alt="Attachment"
-                  className="sm:max-w-[200px] rounded-md mb-2"
+                  className="max-w-[220px] sm:max-w-[200px] rounded-md mb-2"
                 />
               )}
-              {message.text && <p>{message.text}</p>}
+              {message.text && <p className="break-words">{message.text}</p>}
             </div>
           </div>
         ))}

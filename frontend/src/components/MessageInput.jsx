@@ -11,6 +11,7 @@ const MessageInput = () => {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
     if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
       return;
@@ -48,7 +49,7 @@ const MessageInput = () => {
   };
 
   return (
-    <div className="p-4 w-full">
+    <div className="p-4 w-full max-lg:px-3 max-lg:pt-2 max-lg:pb-3">
       {imagePreview && (
         <div className="mb-3 flex items-center gap-2">
           <div className="relative">
@@ -59,6 +60,7 @@ const MessageInput = () => {
             />
             <button
               onClick={removeImage}
+              aria-label="Remove image"
               className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-base-300
               flex items-center justify-center"
               type="button"
@@ -73,7 +75,7 @@ const MessageInput = () => {
         <div className="flex-1 flex gap-2">
           <input
             type="text"
-            className="w-full input input-bordered rounded-lg input-sm sm:input-md"
+            className="w-full input input-bordered rounded-lg input-sm sm:input-md max-lg:h-11 max-lg:text-base max-lg:rounded-xl"
             placeholder="Type a message..."
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -88,7 +90,8 @@ const MessageInput = () => {
 
           <button
             type="button"
-            className={`hidden sm:flex btn btn-circle
+            aria-label="Attach image"
+            className={`flex btn btn-circle max-lg:size-11 max-lg:min-h-0
                      ${imagePreview ? "text-emerald-500" : "text-zinc-400"}`}
             onClick={() => fileInputRef.current?.click()}
           >
@@ -97,7 +100,8 @@ const MessageInput = () => {
         </div>
         <button
           type="submit"
-          className="btn btn-sm btn-circle"
+          aria-label="Send message"
+          className="btn btn-sm btn-circle max-lg:size-11 max-lg:min-h-0 max-lg:bg-transparent max-lg:border-transparent max-lg:text-primary"
           disabled={!text.trim() && !imagePreview}
         >
           <Send size={22} />

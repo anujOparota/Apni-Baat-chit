@@ -14,7 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-const Sidebar = () => {
+const Sidebar = ({ className = "" }) => {
   const {
     getUsers, users, selectedUser, setSelectedUser, isUsersLoading,
     searchUser, addContact, clearSearch, searchResult, isSearching,
@@ -51,15 +51,15 @@ const Sidebar = () => {
 
 
   return (
-    <aside className="h-full w-20 lg:w-72 border-r border-base-300 flex flex-col transition-all duration-200">
+    <aside className={`h-full w-full lg:w-72 lg:border-r border-base-300 flex flex-col transition-all duration-200 ${className}`}>
       
       {/* ── Header ── */}
-      <div className="border-b border-base-300 w-full p-5">
+      <div className="border-b border-base-300 w-full p-5 max-lg:p-4">
         {/* Tab switcher */}
-        <div className="hidden lg:flex gap-1 mb-4">
+        <div className="flex gap-1 mb-4">
           <button
             onClick={() => setActiveTab("contacts")}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-sm font-medium transition-colors
+            className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 max-lg:py-2.5 rounded-lg max-lg:rounded-xl text-sm font-medium transition-colors
               ${activeTab === "contacts" ? "bg-primary text-primary-content" : "hover:bg-base-300"}`}
           >
             <Users className="size-4" />
@@ -67,7 +67,7 @@ const Sidebar = () => {
           </button>
           <button
             onClick={() => setActiveTab("requests")}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-sm font-medium transition-colors relative
+            className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 max-lg:py-2.5 rounded-lg max-lg:rounded-xl text-sm font-medium transition-colors relative
               ${activeTab === "requests" ? "bg-primary text-primary-content" : "hover:bg-base-300"}`}
           >
             <Inbox className="size-4" />
@@ -80,42 +80,28 @@ const Sidebar = () => {
           </button>
         </div>
 
-        {/* Mobile icons for tabs */}
-        <div className="flex lg:hidden justify-around mb-3">
-          <button
-            onClick={() => setActiveTab("contacts")}
-            className={`p-2 rounded-lg transition-colors ${activeTab === "contacts" ? "bg-primary text-primary-content" : "hover:bg-base-300"}`}
-          >
-            <Users className="size-5" />
-          </button>
-          <button
-            onClick={() => setActiveTab("requests")}
-            className="relative p-2 rounded-lg hover:bg-base-300 transition-colors"
-          >
-            <Inbox className={`size-5 ${activeTab === "requests" ? "text-primary" : ""}`} />
-            {messageRequests.length > 0 && (
-              <span className="absolute top-0 right-0 size-2 rounded-full bg-error" />
-            )}
-          </button>
-        </div>
-
         {/* Search bar — only on Contacts tab */}
         {activeTab === "contacts" && (
           <>
-            <form onSubmit={handleSearch} className="hidden lg:flex items-center gap-2">
+            <form onSubmit={handleSearch} className="flex items-center gap-2">
               <div className="relative flex-1">
+                <Search className="lg:hidden absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-base-content/40 pointer-events-none" />
                 <input
                   type="email"
                   value={searchEmail}
                   onChange={(e) => setSearchEmail(e.target.value)}
                   placeholder="Search by email..."
-                  className="input input-sm input-bordered w-full pr-8 text-sm"
+                  enterKeyHint="search"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  className="input input-sm input-bordered w-full pr-8 text-sm max-lg:h-11 max-lg:pl-10 max-lg:pr-10 max-lg:text-base max-lg:rounded-xl"
                 />
                 {searchEmail && (
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-base-content/40 hover:text-base-content transition-colors"
+                    aria-label="Clear search"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-base-content/40 hover:text-base-content transition-colors max-lg:right-3 max-lg:p-1"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -123,7 +109,7 @@ const Sidebar = () => {
               </div>
               <button
                 type="submit"
-                className="btn btn-sm btn-primary"
+                className="btn btn-sm btn-primary max-lg:hidden"
                 disabled={isSearching || !searchEmail.trim()}
               >
                 {isSearching ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
@@ -132,7 +118,7 @@ const Sidebar = () => {
 
             {/* Search Result Card */}
             {searchResult && (
-              <div className="mt-3 hidden lg:flex items-center gap-3 p-2.5 rounded-xl bg-base-200 border border-base-300">
+              <div className="mt-3 flex items-center gap-3 p-2.5 rounded-xl bg-base-200 border border-base-300">
                 <div className="relative shrink-0">
                   <img
                     src={searchResult.profilePic || "/avatar.png"}
@@ -150,29 +136,29 @@ const Sidebar = () => {
                 {searchResult.isContact ? (
                   <div className="flex items-center gap-1 text-xs text-success font-medium shrink-0" title="Already in contacts">
                     <UserCheck className="size-4" />
-                    <span className="hidden xl:block">Added</span>
+                    <span className="hidden xl:block max-lg:block">Added</span>
                   </div>
                 ) : (
                   <button
                     onClick={() => addContact(searchResult._id)}
-                    className="btn btn-xs btn-primary shrink-0"
+                    className="btn btn-xs btn-primary shrink-0 max-lg:h-9 max-lg:min-h-9 max-lg:px-3 max-lg:text-sm"
                     title="Add to contacts"
                   >
                     <UserPlus className="size-3.5" />
-                    <span className="hidden xl:block">Add</span>
+                    <span className="hidden xl:block max-lg:block">Add</span>
                   </button>
                 )}
               </div>
             )}
 
             {/* Online filter toggle */}
-            <div className="mt-3 hidden lg:flex items-center gap-2">
+            <div className="mt-3 flex items-center gap-2">
               <label className="cursor-pointer flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={showOnlineOnly}
                   onChange={(e) => setShowOnlineOnly(e.target.checked)}
-                  className="checkbox checkbox-sm"
+                  className="checkbox checkbox-sm max-lg:rounded-full"
                 />
                 <span className="text-sm">Show online only</span>
               </label>
@@ -183,7 +169,7 @@ const Sidebar = () => {
       </div>
 
       {/* ── Body ── */}
-      <div className="overflow-y-auto w-full py-3 flex-1">
+      <div className="overflow-y-auto w-full py-3 flex-1 max-lg:py-1">
 
         {/* CONTACTS TAB */}
         {activeTab === "contacts" && (
@@ -197,24 +183,29 @@ const Sidebar = () => {
                     key={user._id}
                     onClick={() => setSelectedUser(user)}
                     className={`
-                      w-full p-3 flex items-center gap-3
+                      w-full p-3 flex items-center gap-3 max-lg:px-4 max-lg:gap-4
                       hover:bg-base-300 transition-colors
                       ${selectedUser?._id === user._id ? "bg-base-300 ring-1 ring-base-300" : ""}
                     `}
                   >
-                    <div className="relative mx-auto lg:mx-0">
+                    <div className="relative shrink-0">
                       <img
                         src={user.profilePic || "/avatar.png"}
                         alt={user.fullName}
-                        className="size-12 object-cover rounded-full"
+                        className="size-12 max-lg:size-14 object-cover rounded-full"
                       />
                       {onlineUsers.includes(user._id) && (
-                        <span className="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full ring-2 ring-zinc-900" />
+                        <span className="absolute bottom-0 right-0 size-3 max-lg:size-3.5 bg-green-500 rounded-full ring-2 ring-zinc-900" />
                       )}
                     </div>
-                    <div className="hidden lg:block text-left min-w-0">
-                      <div className="font-medium truncate">{user.fullName}</div>
-                      <div className="text-sm text-zinc-400">
+                    <div className="text-left min-w-0">
+                      <div className="font-medium truncate max-lg:text-base">{user.fullName}</div>
+                      <div className="text-sm text-zinc-400 flex items-center gap-1.5">
+                        <span
+                          className={`lg:hidden size-2 rounded-full ${
+                            onlineUsers.includes(user._id) ? "bg-green-500" : "bg-zinc-500"
+                          }`}
+                        />
                         {onlineUsers.includes(user._id) ? "Online" : "Offline"}
                       </div>
                     </div>
@@ -222,16 +213,11 @@ const Sidebar = () => {
                 ))}
 
                 {filteredUsers.length === 0 && (
-                  <>
-                    <div className="text-center text-zinc-500 py-8 px-4 hidden lg:block">
-                      <Users className="size-8 mx-auto mb-2 opacity-40" />
-                      <p className="text-sm">No contacts yet.</p>
-                      <p className="text-xs opacity-60 mt-1">Search by email to add someone.</p>
-                    </div>
-                    <div className="flex justify-center py-6 lg:hidden">
-                      <Users className="size-6 opacity-40" />
-                    </div>
-                  </>
+                  <div className="text-center text-zinc-500 py-8 px-4">
+                    <Users className="size-8 mx-auto mb-2 opacity-40" />
+                    <p className="text-sm">No contacts yet.</p>
+                    <p className="text-xs opacity-60 mt-1">Search by email to add someone.</p>
+                  </div>
                 )}
               </>
             )}
@@ -246,24 +232,19 @@ const Sidebar = () => {
                 <Loader2 className="size-6 animate-spin opacity-50" />
               </div>
             ) : messageRequests.length === 0 ? (
-              <>
-                <div className="text-center text-zinc-500 py-8 px-4 hidden lg:block">
-                  <Inbox className="size-8 mx-auto mb-2 opacity-40" />
-                  <p className="text-sm">No message requests.</p>
-                  <p className="text-xs opacity-60 mt-1">When someone messages you for the first time, they'll appear here.</p>
-                </div>
-                <div className="flex justify-center py-6 lg:hidden">
-                  <Inbox className="size-6 opacity-40" />
-                </div>
-              </>
+              <div className="text-center text-zinc-500 py-8 px-4">
+                <Inbox className="size-8 mx-auto mb-2 opacity-40" />
+                <p className="text-sm">No message requests.</p>
+                <p className="text-xs opacity-60 mt-1">When someone messages you for the first time, they'll appear here.</p>
+              </div>
             ) : (
               messageRequests.map((user) => (
                 <div
                   key={user._id}
-                  className="flex items-center gap-3 p-3 hover:bg-base-200 transition-colors"
+                  className="flex items-center gap-3 p-3 max-lg:px-4 hover:bg-base-200 transition-colors"
                 >
                   {/* Avatar + online dot */}
-                  <div className="relative shrink-0 mx-auto lg:mx-0">
+                  <div className="relative shrink-0">
                     <img
                       src={user.profilePic || "/avatar.png"}
                       alt={user.fullName}
@@ -275,16 +256,16 @@ const Sidebar = () => {
                   </div>
 
                   {/* Name + email — desktop only */}
-                  <div className="hidden lg:flex flex-col flex-1 min-w-0">
+                  <div className="flex flex-col flex-1 min-w-0">
                     <span className="font-medium text-sm truncate">{user.fullName}</span>
                     <span className="text-xs text-base-content/50 truncate">{user.email}</span>
                   </div>
 
                   {/* Accept / Decline buttons */}
-                  <div className="hidden lg:flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       onClick={() => acceptRequest(user._id)}
-                      className="btn btn-xs btn-success gap-1"
+                      className="btn btn-xs btn-success gap-1 max-lg:h-9 max-lg:min-h-9 max-lg:px-3 max-lg:text-sm"
                       title="Accept"
                     >
                       <CheckCheck className="size-3.5" />
@@ -292,28 +273,10 @@ const Sidebar = () => {
                     </button>
                     <button
                       onClick={() => declineRequest(user._id)}
-                      className="btn btn-xs btn-ghost gap-1 text-error hover:bg-error hover:text-error-content"
+                      className="btn btn-xs btn-ghost gap-1 text-error hover:bg-error hover:text-error-content max-lg:h-9 max-lg:min-h-9 max-lg:px-3 max-lg:text-sm"
                       title="Decline"
                     >
                       <XCircle className="size-3.5" />
-                    </button>
-                  </div>
-
-                  {/* Mobile: stacked accept/decline */}
-                  <div className="flex flex-col gap-1 lg:hidden shrink-0">
-                    <button
-                      onClick={() => acceptRequest(user._id)}
-                      className="btn btn-xs btn-success"
-                      title="Accept"
-                    >
-                      <CheckCheck className="size-3" />
-                    </button>
-                    <button
-                      onClick={() => declineRequest(user._id)}
-                      className="btn btn-xs btn-ghost text-error"
-                      title="Decline"
-                    >
-                      <XCircle className="size-3" />
                     </button>
                   </div>
                 </div>
