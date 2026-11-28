@@ -1,10 +1,10 @@
 import { useChatStore } from "../store/useChatStore";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import ChatHeader from "./ChatHeader";
 import MessageInput from "./MessageInput";
 import MessageSkeleton from "./skeletons/MessageSkeleton";
 import { useAuthStore } from "../store/useAuthStore";
-import { formatMessageTime } from "../lib/utils";
+import { formatMessageTime, formatDateLabel, getDayKey } from "../lib/utils";
 import { useRef } from "react";
 
 const ChatContainer = () => {
@@ -42,9 +42,21 @@ const ChatContainer = () => {
       <ChatHeader />
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4 max-lg:px-3 max-lg:overscroll-contain">
-        {messages.map((message) => (
+        {messages.map((message, index) => {
+          // Show a date chip before the first message of each day
+          const showDate =
+            index === 0 || getDayKey(message.createdAt) !== getDayKey(messages[index - 1].createdAt);
+
+          return (
+          <Fragment key={message._id}>
+            {showDate && (
+              <div className="flex justify-center">
+                <span className="text-xs px-3 py-1 rounded-full bg-base-200 text-base-content/70">
+                  {formatDateLabel(message.createdAt)}
+                </span>
+              </div>
+            )}
           <div
-            key={message._id}
             className={`chat ${message.senderId === authUser._id ? "chat-end" : "chat-start"}`}
             ref={messageEndRef}
           >
@@ -76,7 +88,9 @@ const ChatContainer = () => {
               {message.text && <p className="break-words">{message.text}</p>}
             </div>
           </div>
-        ))}
+          </Fragment>
+          );
+        })}
       </div>
 
       <MessageInput />
